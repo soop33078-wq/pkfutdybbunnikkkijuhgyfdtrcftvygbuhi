@@ -1,0 +1,18 @@
+{
+  "soop": {
+    "password": "sopdyyy",
+    "trophies": 999800,
+    "inventory": {
+      "bandage": 0,
+      "shield": 1,
+      "unlocked": [
+        6,
+        5
+      ],
+      "skins": [
+        "skin_chrome",
+        "skin_obsidian"
+      ]
+    }
+  }
+}

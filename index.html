@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Velocity: Zero-G Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- LOBBY SCREEN -->
+    <div id="lobby-screen" class="active">
+        <!-- ADVANCED ANIMATED BACKGROUND -->
+        <div id="lobby-anim-bg">
+            <canvas id="lobbyCanvas"></canvas>
+            <div class="bg-grid"></div>
+            <div class="bg-vignette"></div>
+        </div>
+
+        <h1 class="glitch" data-text="NEON VELOCITY">NEON VELOCITY</h1>
+        <h2 class="sub-logo">ZERO-G MULTIPLAYER</h2>
+        
+        <!-- TOP LEFT PLAYER CARD -->
+        <div id="player-card" class="card-neon">
+            <div class="player-avatar">
+                <div class="avatar-glow"></div>
+                <span id="card-avatar-icon">👤</span>
+            </div>
+            <div class="player-info">
+                <div id="display-username-card">GUEST OPERATOR</div>
+                <div id="player-rank">LEVEL 1 RECRUIT</div>
+            </div>
+            <div class="card-actions">
+                <button id="btn-open-auth" class="btn-card-small">LOGIN</button>
+                <button id="btn-logout-card" class="btn-card-small" style="display:none;">LOGOUT</button>
+            </div>
+        </div>
+
+        <!-- DEDICATED AUTH PORTAL (FULL SCREEN) -->
+        <div id="auth-portal" class="lobby-overlay">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1 class="glitch" data-text="NEON ACCESS">NEON ACCESS</h1>
+                    <p>Enter your credentials to synchronize with the neural net.</p>
+                </div>
+                
+                <div class="auth-box">
+                    <div class="input-group">
+                        <label>OPERATOR NAME</label>
+                        <input type="text" id="auth-user" placeholder="Enter Username..." />
+                    </div>
+                    <div class="input-group">
+                        <label>ENCRYPTION KEY</label>
+                        <input type="password" id="auth-pass" placeholder="Enter Password..." />
+                    </div>
+                    
+                    <div id="auth-msg"></div>
+
+                    <div class="auth-actions">
+                        <button id="btn-login" class="btn-premium blue">INITIALIZE LOGIN</button>
+                        <button id="btn-register" class="btn-premium purple">REGISTER NEW ACCOUNT</button>
+                        <button id="btn-guest" class="btn-neon-grey" style="width:100%; margin-top:10px;">PLAY AS GUEST (PROCEED WITHOUT ACCOUNT)</button>
+                    </div>
+                </div>
+
+                <div class="auth-footer">
+                    <button id="btn-auth-back" class="btn-neon-grey">RETURN TO LOBBY</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="trophy-display">🏆 Trophies: <span id="trophy-count">0</span></div>
+        <div class="lobby-buttons">
+            <button id="btn-solo">SOLO BATTLE ROYALE (99 BOTS)</button>
+            <button id="btn-duos">ONLINE MULTIPLAYER (WIP)</button>
+            <button id="btn-1v1" class="btn-neon-red">1V1 ARENA</button>
+            <button id="btn-shop" class="btn-neon-gold">NEON SHOP</button>
+            <button id="btn-leaderboard" class="btn-neon-blue">GLOBAL LEADERBOARD</button>
+
+        </div>
+
+        <div id="matchmaking-status"></div>
+
+        <!-- RIGHT SIDE GUIDE -->
+        <div id="lobby-guide">
+            <div class="guide-section">
+                <h3>ARSENAL</h3>
+                <div class="guide-item"><span>🔫</span> <div><strong>Plasma Pistol</strong>: Balanced</div></div>
+                <div class="guide-item"><span>💥</span> <div><strong>Kinetic Shotgun</strong>: 4x Blast, Huge Recoil</div></div>
+                <div class="guide-item"><span>⚡</span> <div><strong>Railgun Sniper</strong>: Beam, Stops Momentum</div></div>
+                <div class="guide-item"><span>🔥</span> <div><strong>Gravitational SMG</strong>: Rapid Fire</div></div>
+                <div class="guide-item"><span>🚀</span> <div><strong>Force Launcher</strong>: Forward Boost</div></div>
+            </div>
+            <div class="guide-section">
+                <h3>PREMIUM ARSENAL</h3>
+                <div class="guide-item"><span>🌀</span> <div><strong>Vortex</strong>: Sucks enemies in</div></div>
+                <div class="guide-item"><span>☀️</span> <div><strong>Solar</strong>: Fire trail burn</div></div>
+            </div>
+            <div class="guide-section">
+                <h3>MAP INTEL</h3>
+                <div class="guide-item"><span>🕳️</span> <div><strong>Black Hole</strong>: Instakill</div></div>
+                <div class="guide-item"><span>🛸</span> <div><strong>Spaceships</strong>: Cover / Bouncy</div></div>
+                <div class="guide-item"><span>🟣</span> <div><strong>The Void</strong>: Shrinking Zone</div></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- BAN SCREEN -->
+    <div id="ban-screen" class="overlay">
+        <h1 class="neon-title" style="color:red; text-shadow:0 0 20px red;">BAN PHASE</h1>
+        <p style="color:white; font-size:20px;">Select a weapon to ban from this match</p>
+        <div id="ban-weapons-grid" class="shop-grid">
+            <!-- Populated by JS -->
+        </div>
+        <div id="ban-status" style="color:white; font-size:24px; margin-top:20px;">Waiting for your selection...</div>
+    </div>
+
+    <!-- SHOP SCREEN -->
+    <div id="shop-screen" class="lobby-overlay">
+        <h1 class="neon-title">TACTICAL SHOP</h1>
+        <div class="trophy-info">Balance: 🏆 <span id="shop-trophy-count">0</span></div>
+        <div class="shop-grid">
+            <div class="shop-item">
+                <div class="item-icon">🩹</div>
+                <h3>BANDAGE</h3>
+                <p>Restores 25 Health</p>
+                <button class="buy-btn" data-item="bandage" data-cost="1">BUY (1 🏆)</button>
+            </div>
+            <div class="shop-item">
+                <div class="item-icon">🛡️</div>
+                <h3>SHIELD CHARGER</h3>
+                <p>Restores 25 Shield</p>
+                <button class="buy-btn" data-item="shield" data-cost="1">BUY (1 🏆)</button>
+            </div>
+            <!-- PREMIUM WEAPONS -->
+            <div class="shop-item premium">
+                <div class="item-icon">🌀</div>
+                <h3>VORTEX SINGULARITY</h3>
+                <p>Creates a mini-blackhole on impact.</p>
+                <button class="buy-btn" data-item="weapon_5" data-cost="100">BUY (100 🏆)</button>
+            </div>
+            <div class="shop-item premium">
+                <div class="item-icon">☀️</div>
+                <h3>SOLOR FLARE</h3>
+                <p>Rapid fire plasma that leaves fire trails.</p>
+                <button class="buy-btn" data-item="weapon_6" data-cost="100">BUY (100 🏆)</button>
+            </div>
+            <div class="shop-item">
+                <div class="item-icon">💎</div>
+                <h3>CHROME SKIN</h3>
+                <p>A polished mirror finish for your weapons.</p>
+                <button class="buy-btn" data-item="skin_chrome" data-cost="150">150 🏆</button>
+            </div>
+            <div class="shop-item">
+                <div class="item-icon">🌑</div>
+                <h3>OBSIDIAN SKIN</h3>
+                <p>Matte black finish with glowing purple accents.</p>
+                <button class="buy-btn" data-item="skin_obsidian" data-cost="200">200 🏆</button>
+            </div>
+        </div>
+        <button id="btn-shop-back" class="btn-neon-red">BACK TO LOBBY</button>
+    </div>
+
+    <!-- LEADERBOARD SCREEN -->
+    <div id="leaderboard-screen" class="lobby-overlay">
+        <h1 class="neon-title">GLOBAL TOP PILOTS</h1>
+        <div id="leaderboard-list" class="leaderboard-container">
+            <!-- Populated by JS -->
+        </div>
+        <button id="btn-leaderboard-back" class="btn-neon-red">BACK TO LOBBY</button>
+    </div>
+
+    <!-- GAME UI LAYER -->
+    <div id="ui-layer">
+      <div id="kill-feed"></div>
+      <!-- Minimap Top Left -->
+      <canvas id="minimapCanvas" width="200" height="200"></canvas>
+
+      <!-- Player Base UI -->
+      <div class="top-bar">
+          <div id="player-count">Players Remaining: 24</div>
+          <div id="weapon-hotbar">
+            <!-- Populated by JS -->
+        </div>
+          <div id="overheat-container">
+            <div id="overheat-bar"></div>
+          </div>
+      </div>
+      
+      <!-- Fortnite Style Health -->
+      <div id="status-bars">
+          <div class="status-bg">
+              <!-- Shield Bar -->
+              <div id="shield-bar-out" class="bar-outer">
+                  <div id="shield-bar-in" class="bar-inner shield"></div>
+              </div>
+              <div class="status-numbers" id="shield-num">100</div>
+          </div>
+          <div class="status-bg">
+              <!-- Health Bar -->
+              <div id="health-bar-out" class="bar-outer">
+                  <div id="health-bar-in" class="bar-inner health"></div>
+              </div>
+              <div class="status-numbers" id="health-num">100</div>
+          </div>
+      </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victory-screen" class="overlay">
+        <h1 id="victory-text">VICTORY!</h1>
+        <div id="stat-summary">
+            <div class="end-stat">RANK <span id="end-rank">#1</span></div>
+            <div class="end-stat">KILLS <span id="end-kills">0</span></div>
+            <div class="end-stat">SURVIVED <span id="end-time">0:00</span></div>
+        </div>
+        <button id="btn-return">RETURN TO LOBBY</button>
+    </div>
+
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+    
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
